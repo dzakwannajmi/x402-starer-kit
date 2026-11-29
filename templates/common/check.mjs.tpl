@@ -27,7 +27,7 @@ const { method, path: routePath } = project.variant;
 const NETWORK = "stellar:testnet";
 // Wasit runs through npx in its own folder, NOT inside this project: its dependency tree (it needs an older
 // @stellar/stellar-sdk for MPP) would clash with the newer one the x402 libraries use here.
-const WASIT_VERSION = "0.8.0-beta.1";
+const WASIT_VERSION = "0.8.0-beta.2";
 const WASIT_SHOWN = `npx -y @wasit-dev/cli@${WASIT_VERSION}`; // how the payer help tells the participant to run Wasit
 const IS_WIN = process.platform === "win32";
 const FACILITATOR_HINT = "The seller could not reach the public testnet facilitator. Check your internet connection, or run: npm run check -- --offline";

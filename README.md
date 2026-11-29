@@ -85,7 +85,7 @@ X402-07 to 10 send four payments your seller must refuse (a corrupted signature,
 underpayment and an expired authorization). The price is shown before it starts. It uses test funds only, on Stellar
 testnet, and needs the public testnet facilitator.
 
-Wasit 0.8.0-beta.1 also lists `X402-11`, "Rejected Request Not Settled", as skipped. It needs a request your
+Wasit 0.8.0-beta.2 also lists `X402-11`, "Rejected Request Not Settled", as skipped. It needs a request your
 seller must refuse, which `wasit run` reads from a `wasit.config.json`; the kit's check does not use one. A skip is
 not a failure.
 
