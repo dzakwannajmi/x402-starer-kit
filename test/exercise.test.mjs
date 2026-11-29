@@ -108,7 +108,7 @@ const wasitJson = (results) => ({
 });
 const common = {
   project: { name: "x", seed: 1, variant: { framework: "express", method: "GET", path: "/paid", resource: "fun-fact", price: "$0.01", network: "stellar:testnet", defect: null } },
-  wasit: { version: "0.8.0-beta.1", command: "wasit test" },
+  wasit: { version: "0.8.0-beta.2", command: "wasit test" },
   facilitator: { mode: "stub", url: "http://127.0.0.1:1" },
   kitVersion: "0.1.0",
   generatedAt: "2026-10-18T00:00:00.000Z",
