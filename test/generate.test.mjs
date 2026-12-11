@@ -146,3 +146,34 @@ test("every generated file is valid JavaScript, for every framework and method",
     }
   }
 });
+
+test("a generated project carries the Wasit Action workflow and the config it reads", () => {
+  for (const framework of FRAMEWORKS) {
+    for (const method of METHODS) {
+      const out = gen({ framework, method });
+      const cfg = JSON.parse(text(out, "wasit.config.json"));
+      assert.equal(cfg.version, 1);
+      assert.equal(cfg.service.start, "npm start");
+      assert.equal(cfg.environments.local.network, "stellar:testnet", "testnet only");
+      assert.equal(cfg.environments.local.operatedByMe, true);
+      assert.equal(cfg.endpoints.length, 1);
+      assert.equal(cfg.endpoints[0].path, out.variant.path);
+      assert.equal(cfg.endpoints[0].method, method);
+      assert.equal(cfg.service.ready.url, `http://127.0.0.1:4402${out.variant.path}`);
+      assert.ok(!JSON.stringify(cfg).includes("pubnet"), "no mainnet in the config");
+    }
+  }
+});
+
+test("the workflow is pinned, read-only, key-free and asks for feedback once", () => {
+  const wf = text(gen(), ".github/workflows/wasit.yml");
+  assert.match(wf, /uses: wasit-labs\/wasit\/action@[0-9a-f]{40}\n/, "the Action is pinned to a full commit");
+  assert.ok(!/tier:\s*payment/.test(wf), "read-only: no payment tier");
+  assert.ok(!/secrets\./.test(wf), "no repository secret is used");
+  assert.ok(!/STELLAR_PRIVATE_KEY|WASIT_MAINNET|pubnet/.test(wf), "no key variable and no mainnet");
+  assert.ok(!wf.includes("__FEEDBACK_URL__"), "the feedback address is filled in");
+  assert.match(wf, /wasit-labs\/wasit\/issues\/new\?template=action-beta-tester\.yml/);
+  assert.match(wf, /x402-starter-kit-feedback/, "the once-only marker is there");
+  assert.match(wf, /continue-on-error: true/);
+  assert.ok(!/pull_request_target/.test(wf));
+});
