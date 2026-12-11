@@ -16,6 +16,7 @@ refuses bad payments.
 - [The full payment check](#the-full-payment-check)
 - [Practice mode: find the planted defect](#practice-mode-find-the-planted-defect)
 - [Reports](#reports)
+- [Run Wasit in GitHub Actions](#run-wasit-in-github-actions)
 - [Write your feedback](#write-your-feedback)
 - [Safety](#safety)
 - [If something goes wrong](#if-something-goes-wrong)
@@ -147,6 +148,30 @@ SKIP means the check did not run and the line says why; ERROR means Wasit could 
 says in its report that payment handling was not checked.
 
 A report describes this generated practice project only. It is not a certificate and not a security review.
+
+## Run Wasit in GitHub Actions
+
+Every project the kit makes also contains `wasit.config.json` and `.github/workflows/wasit.yml`. They do nothing on your
+computer. They matter when you put the folder in a GitHub repository of your own:
+
+1. Create a repository on GitHub, push the project folder to its `main` branch (`.env` and `node_modules` are already in
+   `.gitignore`), and check that Actions are enabled for it.
+2. Make a change on a new branch and open a pull request.
+3. Wait for the check named **Wasit**. It starts your seller inside the job, runs Wasit's free read-only checks
+   (`X402-01` to `X402-05`) on Stellar testnet, and writes a comment on the pull request with the result. Nothing is
+   paid, nothing is signed, and no key or secret is needed.
+4. The first pull request also gets a second, short comment with the link to write your feedback. Please use it: we
+   want to know whether the comment was clear and what confused you. Do not paste a key, `.env` or the output of
+   `wallet create`.
+
+What to know:
+
+- The workflow uses the Wasit Action pinned to the commit of the v0.8.0 release. It is read-only: the paid checks and
+  mainnet are not part of it.
+- In a practice project (`--exercise`) the check fails on purpose, because a defect is planted. That is the exercise,
+  not a bug.
+- On a pull request from a fork, GitHub gives a read-only token, so the check reports but no comment is written.
+- This kit's own `npm run check` uses Wasit `0.8.0-beta.2` through `npx`, while the workflow uses the 0.8.0 Action.
 
 ## Write your feedback
 
