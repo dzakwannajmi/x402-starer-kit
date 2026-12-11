@@ -59,7 +59,7 @@ jobs:
           <!-- x402-starter-kit-feedback -->
           **Wasit just ran on your pull request.** Above is what it found. You are one of the first people to use it in CI, so we would like to hear how it went: was the comment clear, did anything confuse you, what is missing?
 
-          **Write your feedback:** __FEEDBACK_URL__ (it opens a new issue on GitHub, written from your own account; you choose what to share).
+          **Write your feedback:** __FEEDBACK_URL__ (a short form that opens a new issue on GitHub, written from your own account; you choose what to share).
 
           Please do not paste any key, `.env` or the output of `wallet create`. This run was read-only on Stellar testnet: no payment was made and nothing was signed.
           BODY

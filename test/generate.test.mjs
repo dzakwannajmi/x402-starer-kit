@@ -172,7 +172,7 @@ test("the workflow is pinned, read-only, key-free and asks for feedback once", (
   assert.ok(!/secrets\./.test(wf), "no repository secret is used");
   assert.ok(!/STELLAR_PRIVATE_KEY|WASIT_MAINNET|pubnet/.test(wf), "no key variable and no mainnet");
   assert.ok(!wf.includes("__FEEDBACK_URL__"), "the feedback address is filled in");
-  assert.match(wf, /issues\/new\?title=/);
+  assert.match(wf, /wasit-labs\/wasit\/issues\/new\?template=action-beta-tester\.yml/);
   assert.match(wf, /x402-starter-kit-feedback/, "the once-only marker is there");
   assert.match(wf, /continue-on-error: true/);
   assert.ok(!/pull_request_target/.test(wf));
